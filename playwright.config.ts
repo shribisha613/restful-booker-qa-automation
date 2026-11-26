@@ -11,6 +11,8 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+process.env.BACKEND_AUTH_URL = "http://localhost:3004/auth";
 export default defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
@@ -26,7 +28,8 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: "http://localhost:80/",
+    baseURL: "http://localhost:3003",
+    headless: false,
     launchOptions: {
       slowMo: 500,
     },
