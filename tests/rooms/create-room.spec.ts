@@ -18,4 +18,10 @@ test.describe("Room Management", () => {
     await roomManagementPage.createRoom("110", "Family", "true", "302");
     await expect(page.getByText("110", { exact: true })).toBeVisible();
   });
+
+  test("Test room creation with price exceeding the maximum limit", async ({page})=>{
+    const roomManagementPage = new RoomManagementPage(page)
+    await roomManagementPage.createRoom("115", "Double", "true", "5866")
+    await expect(page.getByText("must be less than or equal to 999", {exact: true})).toBeVisible();
+  })
 });
