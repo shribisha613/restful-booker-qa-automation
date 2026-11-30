@@ -4,7 +4,6 @@ export class BookingPage {
     readonly page: Page;
     readonly roomsLink: Locator;
     readonly bookNowButton: Locator;
-    readonly bookingDateCell: Locator;
     readonly openReservationButton: Locator;
     readonly submitReservationButton: Locator;
     readonly firstNameInput: Locator;
@@ -24,10 +23,6 @@ export class BookingPage {
             name: "Book now",
             exact: true,
         });
-
-        this.bookingDateCell = page.locator(
-            "div:nth-child(6) > .rbc-row-bg > div:nth-child(2)",
-        );
 
         this.openReservationButton = page.locator("#doReservation");
 
@@ -75,10 +70,6 @@ export class BookingPage {
         await this.bookNowButton.nth(roomIndex).click();
     }
 
-    async selectBookingDate() {
-        await this.bookingDateCell.click();
-    }
-
     async openReservationForm() {
         await this.openReservationButton.click();
     }
@@ -96,10 +87,8 @@ export class BookingPage {
     }
 
     async submitReservation() {
-        await this.openReservationButton.click();
+        await this.submitReservationButton.click();
     }
 
-    async checkReturnHomeStatus() {
-        await this.returnHomeLink.isVisible()
-    }
+    
 }

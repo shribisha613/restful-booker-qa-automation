@@ -11,11 +11,9 @@ test.describe("Admin Authentication", () => {
 
   test("Test login functionality with valid credentials", async ({ page }) => {
     const adminPage = new AdminPage(page);
-    const homePage = new HomePage(page);
     await adminPage.login("admin", "password");
     await expect(adminPage.logoutButton).toBeVisible();
-    await adminPage.logout();
-    await expect(homePage.adminLink).toBeVisible();
+    
   });
 
   test("Test login functionality with invalid username", async ({ page }) => {

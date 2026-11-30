@@ -2,6 +2,28 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Room API - POST Tests", () => {
+
+    let createdRoomId : number | undefined
+
+    test.afterEach(async ({ request }) => {
+        if (createdRoomId === undefined) {
+            return;
+        }
+
+    const deleteResponse = await request.delete(
+            `/api/room/${createdRoomId}`
+        );
+    expect(deleteResponse.ok()).toBeTruthy();
+    const roomsResponse = await request.get("/api/room/");
+    expect(roomsResponse.status()).toBe(200);
+    const roomsBody = await roomsResponse.json();
+    const roomStillExists = roomsBody.rooms.some(
+            (room: { roomid: number }) => room.roomid === createdRoomId
+        );
+    expect(roomStillExists).toBe(false);
+    createdRoomId = undefined;
+
+    })
     test("should create a room with valid details", async ({ request }) => {
         const loginResponse = await request.post( `${process.env.BACKEND_AUTH_URL}/login`, {
             data: {
@@ -22,10 +44,27 @@ test.describe("Room API - POST Tests", () => {
             features: ["WiFi", "Safe"],
         };
 
-        const response = await request.post("/api/room/", {
+        const createResponse = await request.post("/api/room/", {
             data: roomData,
         });
-        expect(response.status()).toBe(200)
+
+        expect(createResponse.status()).toBe(200);
+        const roomsResponse = await request.get("/api/room/");
+        expect(roomsResponse.status()).toBe(200);
+        const roomsBody = await roomsResponse.json();
+        const createdRoom = roomsBody.rooms.find(
+            (room: { roomName: string; roomid: number }) =>
+                room.roomName === roomData.roomName
+        );
+        expect(createdRoom).toBeDefined();
+        if (!createdRoom) {
+            throw new Error("The newly created room was not found in the room list");
+        }
+        createdRoomId = createdRoom.roomid;
+        expect(createdRoom.roomName).toBe(roomData.roomName);
+        expect(createdRoom.roomPrice).toBe(roomData.roomPrice);
+        expect(createdRoom.type).toBe(roomData.type);
+
     });
 
     test("should display error message when room price exceeds 999", async ({request})=>{
