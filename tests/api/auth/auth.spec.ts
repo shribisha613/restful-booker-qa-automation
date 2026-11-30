@@ -89,6 +89,13 @@ test.describe("Api Authentication", () => {
       
     })
     expect(logOutResponse.status()).toBe(200)
+
+    const validationResponse = await request.post(`${process.env.BACKEND_AUTH_URL}/validate`, {
+        data: {
+            token : token
+        }
+    })
+    expect(validationResponse.status()).toBe(403)
     
 
   });
