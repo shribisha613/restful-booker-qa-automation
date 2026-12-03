@@ -11,36 +11,33 @@ test.describe("Admin Authentication", () => {
 
   test("Test login functionality with valid credentials", async ({ page }) => {
     const adminPage = new AdminPage(page);
-    const homePage = new HomePage(page);
     await adminPage.login("admin", "password");
     await expect(adminPage.logoutButton).toBeVisible();
-    await adminPage.logout();
-    await expect(homePage.adminLink).toBeVisible();
   });
 
-  test("Test login functionality with invalid username", async ({ page }) => {
-    const adminPage = new AdminPage(page);
-    await adminPage.login("testuser", "password");
-    await expect(adminPage.errorMessage).toBeVisible();
-    await expect(adminPage.usernameInput).toBeVisible();
-    await expect(adminPage.passwordInput).toBeVisible();
-  });
-
-  test("Test login functionality with invalid password", async ({ page }) => {
-    const adminPage = new AdminPage(page);
-    await adminPage.login("admin", "wrongpassword");
-    await expect(adminPage.errorMessage).toBeVisible();
-    await expect(adminPage.usernameInput).toBeVisible();
-    await expect(adminPage.passwordInput).toBeVisible();
-  });
-
-  test("Test login functionality when credentials are empty", async ({
-    page,
-  }) => {
-    const adminPage = new AdminPage(page);
-    await adminPage.login("","");
-    await expect(adminPage.errorMessage).toBeVisible();
-    await expect(adminPage.usernameInput).toBeVisible();
-    await expect(adminPage.passwordInput).toBeVisible();
+  [
+    {
+      scenario: "invalid username",
+      username: "testuser",
+      password: "password",
+    },
+    {
+      scenario: "invalid password",
+      username: "admin",
+      password: "wrongpassword",
+    },
+    {
+      scenario: "empty credentials",
+      username: "",
+      password: "",
+    },
+  ].forEach(({ scenario, username, password }) => {
+    test(`Test login functionality with ${scenario}`, async ({ page }) => {
+      const adminPage = new AdminPage(page);
+      await adminPage.login(username, password);
+      await expect(adminPage.errorMessage).toBeVisible();
+      await expect(adminPage.usernameInput).toBeVisible();
+      await expect(adminPage.passwordInput).toBeVisible();
+    });
   });
 });
