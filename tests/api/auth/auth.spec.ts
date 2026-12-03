@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { HomePage } from "../../pages/HomePage";
 
 test.describe("Api Authentication", () => {
   test("should return a successful auth health check", async ({ request }) => {
