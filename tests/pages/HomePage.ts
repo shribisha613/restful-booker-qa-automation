@@ -1,12 +1,23 @@
 import { Page, Locator } from "@playwright/test";
 
-
 export class HomePage {
-    private page: Page
-    private adminLink: Locator
+  readonly page: Page;
+  readonly adminLink: Locator;
 
-    public constructor(page: Page){
-        this.page = page
-        this.adminLink = page.getByRole('link', { name: 'Admin', exact: true })
-    }
+  constructor(page: Page) {
+    this.page = page;
+
+    this.adminLink = page.getByRole("link", {
+      name: "Admin",
+      exact: true,
+    });
+  }
+
+  async navigate() {
+    await this.page.goto("http://localhost:3003/");
+  }
+
+  async openAdminLogin() {
+    await this.adminLink.click();
+  }
 }
